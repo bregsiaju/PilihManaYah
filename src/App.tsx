@@ -3,10 +3,12 @@ import { motion } from 'motion/react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 import BrandLogo from './components/BrandLogo';
 import BuyingTips from './components/BuyingTips';
+import ComparisonLinks from './components/ComparisonLinks';
 import FollowUpBox from './components/FollowUpBox';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import ProductCard from './components/ProductCard';
 import SearchCard from './components/SearchCard';
+import TransparencyBadge from './components/TransparencyBadge';
 import WinnerBanner from './components/WinnerBanner';
 import {
   FollowUpItem,
@@ -243,6 +245,13 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => handleNavJump('link-produk')}
+              className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Review Video
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavJump('tips-belanja')}
               className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
@@ -273,10 +282,13 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Hero Copy */}
-        <div className="max-w-3xl space-y-2.5">
-          <p className="text-sm font-semibold text-indigo-700">
-            PilihManaYah? · Asisten Belanja AI Anti-Zonk
-          </p>
+        <div className="max-w-3xl space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm font-semibold text-indigo-700">
+              PilihManaYah? · Asisten Belanja AI Anti-Zonk
+            </p>
+            <TransparencyBadge placement="bottom" />
+          </div>
           <h1
             className="font-extrabold tracking-tight text-slate-900 leading-[1.15] text-balance"
             style={{ fontSize: 'clamp(1.85rem, 3.6vw, 2.75rem)' }}
@@ -443,7 +455,7 @@ export default function App() {
             <WinnerBanner analysis={analysis} maxBudget={activeMaxBudget} />
 
             {/* Side-by-Side Comparison Cards */}
-            <section aria-label="Kartu perbandingan produk">
+            <section aria-label="Kartu perbandingan produk" className="space-y-3">
               <div className={`grid ${gridColumnsClass} gap-5 items-stretch`}>
                 {sortedProducts.map((product) => (
                   <ProductCard
@@ -453,7 +465,18 @@ export default function App() {
                   />
                 ))}
               </div>
+              <p className="text-xs text-slate-500">
+                Tips: Saat membuka marketplace, abaikan produk berlabel &ldquo;Ad/Iklan&rdquo; di baris teratas. Semua tautan dibuka dalam urutan Terlaris dan 100% bebas parameter affiliate.
+              </p>
             </section>
+
+            {/* Real Video Reviews & WhatsApp Share Hub */}
+            <ComparisonLinks
+              products={sortedProducts}
+              queryTitle={activeQuery}
+              winnerReason={analysis.winner_reason}
+              maxBudget={activeMaxBudget}
+            />
 
             {/* Smart Buying Tips */}
             <BuyingTips tips={analysis.smart_buying_tips} />
@@ -474,10 +497,13 @@ export default function App() {
 
       {/* Clean Footer */}
       <footer className="mt-12 border-t border-slate-200/80 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p className="font-medium text-slate-700">
-            © 2026 PilihManaYah? · Asisten Belanja AI Anti-Zonk
-          </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="font-medium text-slate-700">
+              © 2026 PilihManaYah? · Dikembangkan oleh <span className="font-semibold text-slate-900">BregsiAJ</span>
+            </p>
+            <TransparencyBadge placement="top" />
+          </div>
           <p>
             Estimasi harga dapat berubah sewaktu-waktu di Tokopedia, Shopee &amp; TikTok Shop. Selalu cek ulasan toko dan garansi resmi sebelum checkout.
           </p>

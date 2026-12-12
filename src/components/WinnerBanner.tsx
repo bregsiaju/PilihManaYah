@@ -57,36 +57,42 @@ export default function WinnerBanner({ analysis, maxBudget }: WinnerBannerProps)
       </div>
 
       {/* 3 Aligned Marketplace Actions */}
-      <div className="pt-5 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <a
-          href={tokopediaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="h-11 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-        >
-          <span>Tokopedia</span>
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
+      <div className="pt-5 border-t border-slate-800 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a
+            href={tokopediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-11 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+          >
+            <span>Tokopedia</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
 
-        <a
-          href={shopeeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="h-11 px-4 bg-[#EE4D2D] hover:bg-[#DC3F20] text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-        >
-          <span>Shopee</span>
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
+          <a
+            href={shopeeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-11 px-4 bg-[#EE4D2D] hover:bg-[#DC3F20] text-white text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+          >
+            <span>Shopee</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
 
-        <a
-          href={tiktokUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="h-11 px-4 bg-slate-950 hover:bg-black text-white border border-slate-700 hover:border-slate-500 text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-        >
-          <span>TikTok Shop</span>
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
+          <a
+            href={tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-11 px-4 bg-slate-950 hover:bg-black text-white border border-slate-700 hover:border-slate-500 text-sm font-semibold rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+          >
+            <span>TikTok Shop</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+
+        <p className="text-xs text-slate-400">
+          Tips: Link otomatis diurutkan ke <span className="text-slate-200 font-medium">Terlaris</span> tanpa kode affiliate. Saat membuka marketplace, abaikan produk berlabel &ldquo;Ad/Iklan&rdquo; di baris teratas.
+        </p>
       </div>
     </section>
   );

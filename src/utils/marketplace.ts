@@ -33,27 +33,56 @@ export function parseBudgetNumber(raw?: string): number | undefined {
   return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : undefined;
 }
 
-export function buildTokopediaUrl(keyword: string, maxBudget?: number): string {
+export function buildTokopediaUrl(
+  keyword: string,
+  maxBudget?: number,
+  sortBySales = true
+): string {
   const clean = keyword.trim();
-  const base = `https://www.tokopedia.com/search?st=product&q=${encodeURIComponent(clean)}`;
+  let url = `https://www.tokopedia.com/search?st=product&q=${encodeURIComponent(clean)}`;
   if (maxBudget && maxBudget > 0) {
-    return `${base}&pmax=${Math.round(maxBudget)}`;
+    url += `&pmax=${Math.round(maxBudget)}`;
   }
-  return base;
+  if (sortBySales) {
+    url += '&ob=5';
+  }
+  return url;
 }
 
-export function buildShopeeUrl(keyword: string, maxBudget?: number): string {
+export function buildShopeeUrl(
+  keyword: string,
+  maxBudget?: number,
+  sortBySales = true
+): string {
   const clean = keyword.trim();
-  const base = `https://shopee.co.id/search?keyword=${encodeURIComponent(clean)}`;
+  let url = `https://shopee.co.id/search?keyword=${encodeURIComponent(clean)}`;
   if (maxBudget && maxBudget > 0) {
-    return `${base}&maxPrice=${Math.round(maxBudget)}`;
+    url += `&maxPrice=${Math.round(maxBudget)}`;
   }
-  return base;
+  if (sortBySales) {
+    url += '&sortBy=sales';
+  }
+  return url;
 }
 
 export function buildTikTokShopUrl(keyword: string): string {
   const clean = keyword.trim();
   return `https://www.tiktok.com/search?q=${encodeURIComponent(`${clean} harga`)}`;
+}
+
+export function buildBlibliUrl(keyword: string): string {
+  const clean = keyword.trim();
+  return `https://www.blibli.com/cari/${encodeURIComponent(clean)}`;
+}
+
+export function buildYouTubeReviewUrl(keyword: string): string {
+  const clean = keyword.trim();
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(`review ${clean} indonesia`)}`;
+}
+
+export function buildTikTokReviewUrl(keyword: string): string {
+  const clean = keyword.trim();
+  return `https://www.tiktok.com/search?q=${encodeURIComponent(`review ${clean}`)}`;
 }
 
 export function formatRupiahInput(raw: string): string {
