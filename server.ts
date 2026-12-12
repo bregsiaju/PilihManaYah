@@ -21,7 +21,8 @@ Tugasmu:
 6. Memberikan tepat 3 kelebihan (pros) yang konkret dan spesifik, serta 2 sampai 3 red_flags yang jujur berdasarkan keluhan umum pembeli Indonesia (misalnya: lapisan teflon cepat terkelupas jika dicuci kasar, kabel bawaan pendek, suara bass kurang nendang di volume tinggi, whitecast di kulit sawo matang, servis center terbatas, dll).
 7. Menentukan tepat 1 pemenang utama (is_winner: true) yang paling sesuai dengan kebutuhan, budget, dan prioritas pengguna, serta menandai produk dengan harga paling terjangkau (is_cheapest: true).
 8. Menyediakan 3 tips belanja cerdas (smart_buying_tips) yang sangat praktis untuk kategori produk tersebut saat membeli di Tokopedia/Shopee/TikTok Shop (misalnya cek wattage, garansi resmi, official store, cara cek keaslian, atau ukuran yang tepat).
-9. Semua teks wajib 100% dalam Bahasa Indonesia yang natural, ringkas, lugas, dan mudah dipindai pembeli.`;
+9. Menyediakan tepat 3 saran pertanyaan lanjutan (suggested_followups) yang sangat natural seperti pertanyaan asli pembeli Indonesia dan 100% sesuai jenis barangnya (contoh: untuk hijab/pashmina/fashion tanya soal bahan adem, menerawang, mudah dibentuk, atau cepat berbulu; untuk sepatu tanya kenyamanan sol dan ukuran; untuk elektronik tanya daya listrik, keawetan, atau garansi; untuk skincare tanya tekstur, whitecast, atau reaksi kulit sensitif; untuk makanan/minuman tanya rasa atau masa simpan). Hindari pertanyaan generik atau kaku seperti "apa risiko terbesar".
+10. Semua teks wajib 100% dalam Bahasa Indonesia yang natural, ringkas, lugas, dan mudah dipindai pembeli.`;
 
 const ANALYSIS_RESPONSE_SCHEMA = {
   type: Type.OBJECT,
@@ -42,6 +43,12 @@ const ANALYSIS_RESPONSE_SCHEMA = {
       type: Type.ARRAY,
       items: { type: Type.STRING },
       description: 'Tepat 3 tips belanja praktis dan spesifik kategori dalam Bahasa Indonesia.',
+    },
+    suggested_followups: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+      description:
+        'Tepat 3 pertanyaan lanjutan singkat dan natural dalam Bahasa Indonesia yang spesifik dengan kategori produk yang sedang dibandingkan.',
     },
     products: {
       type: Type.ARRAY,
@@ -112,6 +119,7 @@ const ANALYSIS_RESPONSE_SCHEMA = {
     'winner_name',
     'winner_reason',
     'smart_buying_tips',
+    'suggested_followups',
     'products',
   ],
 };
@@ -153,6 +161,7 @@ interface RawAnalysis {
   winner_name?: string;
   winner_reason?: string;
   smart_buying_tips?: string[];
+  suggested_followups?: string[];
   products?: RawProduct[];
 }
 
@@ -351,6 +360,9 @@ function normalizeAnalysis(raw: RawAnalysis, originalQuery: string, maxBudget?: 
   const tips = Array.isArray(raw.smart_buying_tips)
     ? raw.smart_buying_tips.map((t) => String(t).trim()).filter(Boolean).slice(0, 3)
     : [];
+  const suggestedFollowups = Array.isArray(raw.suggested_followups)
+    ? raw.suggested_followups.map((q) => String(q).trim()).filter(Boolean).slice(0, 3)
+    : [];
 
   return {
     query_understood: String(
@@ -367,8 +379,9 @@ function normalizeAnalysis(raw: RawAnalysis, originalQuery: string, maxBudget?: 
         : [
             'Prioritaskan Official Store atau Power Merchant dengan rating di atas 4.8.',
             'Periksa ulasan pembeli terbaru beserta foto asli sebelum checkout.',
-            'Bandingkan total harga setelah ongkir dan voucher promo di kedua marketplace.',
+            'Bandingkan total harga setelah ongkir dan voucher promo di marketplace pilihanmu.',
           ],
+    suggested_followups: suggestedFollowups,
     products,
   };
 }

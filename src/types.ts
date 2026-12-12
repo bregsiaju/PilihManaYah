@@ -20,6 +20,7 @@ export interface ProductAnalysisResponse {
   winner_name: string;
   winner_reason: string;
   smart_buying_tips: string[];
+  suggested_followups?: string[];
   products: ProductRecommendation[];
 }
 

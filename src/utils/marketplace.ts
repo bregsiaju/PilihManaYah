@@ -63,10 +63,44 @@ export function formatRupiahInput(raw: string): string {
 }
 
 export function getSuggestedFollowUps(query: string, analysis: ProductAnalysisResponse): string[] {
+  if (Array.isArray(analysis.suggested_followups) && analysis.suggested_followups.length > 0) {
+    return analysis.suggested_followups.slice(0, 3);
+  }
+
   const lower = `${query} ${analysis.query_understood}`.toLowerCase();
   const specific: string[] = [];
 
-  if (lower.includes('rice cooker') || lower.includes('magic com') || lower.includes('penanak nasi')) {
+  if (
+    lower.includes('hijab') ||
+    lower.includes('pashmina') ||
+    lower.includes('kerudung') ||
+    lower.includes('jilbab') ||
+    lower.includes('mukena') ||
+    lower.includes('gamis')
+  ) {
+    specific.push('Mana yang bahannya paling adem dan tidak menerawang dipakai seharian?');
+    specific.push('Mana yang paling mudah dibentuk dan tidak licin di kepala?');
+    specific.push('Mana yang bahannya tidak cepat berbulu setelah dicuci berkali-kali?');
+  } else if (
+    lower.includes('baju') ||
+    lower.includes('kaos') ||
+    lower.includes('kemeja') ||
+    lower.includes('jaket') ||
+    lower.includes('celana') ||
+    lower.includes('dress') ||
+    lower.includes('outfit')
+  ) {
+    specific.push('Mana yang bahannya paling adem dan nyaman untuk cuaca panas?');
+    specific.push('Mana yang jahitannya paling rapi dan tidak mudah melar saat dicuci?');
+  } else if (
+    lower.includes('sepatu') ||
+    lower.includes('sandal') ||
+    lower.includes('sneaker') ||
+    lower.includes('running')
+  ) {
+    specific.push('Mana yang solnya paling empuk untuk dipakai jalan atau berdiri lama?');
+    specific.push('Bagaimana perbandingan ukurannya, apakah perlu naik satu size?');
+  } else if (lower.includes('rice cooker') || lower.includes('magic com') || lower.includes('penanak nasi')) {
     specific.push('Mana yang pancinya paling anti lengket dan awet?');
     specific.push('Mana yang paling irit watt untuk listrik kos 450VA–900VA?');
   } else if (lower.includes('tws') || lower.includes('earbuds') || lower.includes('headset')) {
@@ -75,19 +109,25 @@ export function getSuggestedFollowUps(query: string, analysis: ProductAnalysisRe
   } else if (lower.includes('powerbank') || lower.includes('power bank')) {
     specific.push('Mana yang paling aman dibawa ke kabin pesawat dan tidak cepat panas?');
     specific.push('Mana yang kapasitas real-nya paling besar untuk charge HP berkali-kali?');
-  } else if (lower.includes('sunscreen') || lower.includes('skincare') || lower.includes('tabir surya')) {
-    specific.push('Mana yang paling minim whitecast dan tidak bikin kusam atau berminyak?');
+  } else if (
+    lower.includes('sunscreen') ||
+    lower.includes('skincare') ||
+    lower.includes('serum') ||
+    lower.includes('moisturizer') ||
+    lower.includes('tabir surya')
+  ) {
+    specific.push('Mana yang paling ringan di kulit dan cepat meresap tanpa lengket?');
     specific.push('Mana yang paling aman untuk kulit sensitif atau rentan berjerawat?');
-  } else if (lower.includes('laptop') || lower.includes('hp') || lower.includes('smartphone')) {
-    specific.push('Mana yang performa jangka panjang dan layanan purna jualnya paling aman?');
+  } else if (lower.includes('parfum') || lower.includes('perfume') || lower.includes('extrait')) {
+    specific.push('Mana yang wanginya paling tahan lama untuk aktivitas seharian?');
+    specific.push('Mana yang aromanya paling cocok dipakai di ruangan ber-AC vs outdoor?');
   }
 
   const defaults = [
+    'Apa perbedaan paling terasa antara pilihan terbaik dan opsi termurahnya?',
+    'Mana yang paling nyaman dan awet untuk pemakaian sehari-hari?',
     'Kalau budget mepet, apakah pilihan termurahnya masih layak dibeli?',
-    'Mana yang paling awet untuk pemakaian harian jangka panjang?',
-    `Apa risiko terbesar jika memilih ${analysis.winner_name}?`,
   ];
 
-  const merged = [...specific, ...defaults];
-  return merged.slice(0, 3);
+  return [...specific, ...defaults].slice(0, 3);
 }

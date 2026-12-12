@@ -90,7 +90,11 @@ export default function FollowUpBox({
           onChange={(e) => setQuestion(e.target.value)}
           disabled={isAsking}
           maxLength={240}
-          placeholder="Contoh: Mana yang pancinya paling anti lengket dan gampang dibersihkan?"
+          placeholder={
+            suggestions[0]
+              ? `Contoh: ${suggestions[0]}`
+              : 'Tulis pertanyaan spesifik tentang produk di atas...'
+          }
           className="flex-1 h-11 px-4 text-sm text-slate-900 placeholder:text-slate-400 bg-slate-50/70 border border-slate-200 rounded-xl transition-colors focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-3 focus:ring-indigo-600/15 disabled:opacity-60"
         />
         <button
