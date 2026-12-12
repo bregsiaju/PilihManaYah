@@ -498,12 +498,9 @@ export default function App() {
       {/* Clean Footer */}
       <footer className="mt-12 border-t border-slate-200/80 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="font-medium text-slate-700">
-              © 2026 PilihManaYah? · Dikembangkan oleh <span className="font-semibold text-slate-900">BregsiAJ</span>
-            </p>
-            <TransparencyBadge placement="top" />
-          </div>
+          <p className="font-medium text-slate-700">
+            © 2026 PilihManaYah? · Dikembangkan oleh <span className="font-semibold text-slate-900">BregsiAJ</span>
+          </p>
           <p>
             Estimasi harga dapat berubah sewaktu-waktu di Tokopedia, Shopee &amp; TikTok Shop. Selalu cek ulasan toko dan garansi resmi sebelum checkout.
           </p>
