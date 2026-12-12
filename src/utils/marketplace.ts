@@ -1,0 +1,93 @@
+import { ProductAnalysisResponse, QuickPreset } from '../types';
+
+export const QUICK_PRESETS: QuickPreset[] = [
+  {
+    label: '🍚 Rice cooker mini anak kos hemat listrik',
+    query: 'Rice cooker mini anak kos hemat listrik',
+    priority: 'Value Terbaik',
+  },
+  {
+    label: '🎧 TWS bass mantap bawah 300rb',
+    query: 'TWS bass mantap bawah 300rb',
+    budget: '300.000',
+    priority: 'Value Terbaik',
+  },
+  {
+    label: '🔋 Powerbank 10000mAh fast charging awet',
+    query: 'Powerbank 10000mAh fast charging awet',
+    priority: 'Paling Awet',
+  },
+  {
+    label: '🧴 Sunscreen kulit berminyak bawah 100rb',
+    query: 'Sunscreen kulit berminyak bawah 100rb',
+    budget: '100.000',
+    priority: 'Value Terbaik',
+  },
+];
+
+export function parseBudgetNumber(raw?: string): number | undefined {
+  if (!raw) return undefined;
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return undefined;
+  const parsed = Number(digits);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : undefined;
+}
+
+export function buildTokopediaUrl(keyword: string, maxBudget?: number): string {
+  const clean = keyword.trim();
+  const base = `https://www.tokopedia.com/search?st=product&q=${encodeURIComponent(clean)}`;
+  if (maxBudget && maxBudget > 0) {
+    return `${base}&pmax=${Math.round(maxBudget)}`;
+  }
+  return base;
+}
+
+export function buildShopeeUrl(keyword: string, maxBudget?: number): string {
+  const clean = keyword.trim();
+  const base = `https://shopee.co.id/search?keyword=${encodeURIComponent(clean)}`;
+  if (maxBudget && maxBudget > 0) {
+    return `${base}&maxPrice=${Math.round(maxBudget)}`;
+  }
+  return base;
+}
+
+export function buildTikTokShopUrl(keyword: string): string {
+  const clean = keyword.trim();
+  return `https://www.tiktok.com/search?q=${encodeURIComponent(`${clean} harga`)}`;
+}
+
+export function formatRupiahInput(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 10);
+  if (!digits) return '';
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+export function getSuggestedFollowUps(query: string, analysis: ProductAnalysisResponse): string[] {
+  const lower = `${query} ${analysis.query_understood}`.toLowerCase();
+  const specific: string[] = [];
+
+  if (lower.includes('rice cooker') || lower.includes('magic com') || lower.includes('penanak nasi')) {
+    specific.push('Mana yang pancinya paling anti lengket dan awet?');
+    specific.push('Mana yang paling irit watt untuk listrik kos 450VA–900VA?');
+  } else if (lower.includes('tws') || lower.includes('earbuds') || lower.includes('headset')) {
+    specific.push('Mana yang mikrofonnya paling jernih untuk telepon atau meeting?');
+    specific.push('Mana yang paling nyaman dipakai lama tanpa bikin telinga pegal?');
+  } else if (lower.includes('powerbank') || lower.includes('power bank')) {
+    specific.push('Mana yang paling aman dibawa ke kabin pesawat dan tidak cepat panas?');
+    specific.push('Mana yang kapasitas real-nya paling besar untuk charge HP berkali-kali?');
+  } else if (lower.includes('sunscreen') || lower.includes('skincare') || lower.includes('tabir surya')) {
+    specific.push('Mana yang paling minim whitecast dan tidak bikin kusam atau berminyak?');
+    specific.push('Mana yang paling aman untuk kulit sensitif atau rentan berjerawat?');
+  } else if (lower.includes('laptop') || lower.includes('hp') || lower.includes('smartphone')) {
+    specific.push('Mana yang performa jangka panjang dan layanan purna jualnya paling aman?');
+  }
+
+  const defaults = [
+    'Kalau budget mepet, apakah pilihan termurahnya masih layak dibeli?',
+    'Mana yang paling awet untuk pemakaian harian jangka panjang?',
+    `Apa risiko terbesar jika memilih ${analysis.winner_name}?`,
+  ];
+
+  const merged = [...specific, ...defaults];
+  return merged.slice(0, 3);
+}

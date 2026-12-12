@@ -1,0 +1,6 @@
+{
+  "name": "BelanjaPintar AI",
+  "description": "Asisten pembanding produk e-commerce Indonesia bertenaga AI untuk menemukan produk terbaik di Tokopedia dan Shopee lengkap dengan Value Score, kelebihan, dan red flags.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
